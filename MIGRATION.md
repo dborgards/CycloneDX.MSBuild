@@ -379,7 +379,7 @@ After migrating, verify your SBOM is generated correctly:
 
 ```bash
 dotnet build
-ls bin/Debug/net8.0/sbom.json  # Or your custom output location
+ls bin/Debug/net10.0/sbom.json  # Or your custom output location
 ```
 
 ### 2. Validate SBOM Format
@@ -389,20 +389,20 @@ ls bin/Debug/net8.0/sbom.json  # Or your custom output location
 npm install -g @cyclonedx/cyclonedx-cli
 
 # Validate the SBOM
-cyclonedx-cli validate --input-file bin/Debug/net8.0/sbom.json
+cyclonedx-cli validate --input-file bin/Debug/net10.0/sbom.json
 ```
 
 ### 3. Inspect SBOM Content
 
 ```bash
 # Pretty-print JSON
-cat bin/Debug/net8.0/sbom.json | jq .
+cat bin/Debug/net10.0/sbom.json | jq .
 
 # Check component count
-cat bin/Debug/net8.0/sbom.json | jq '.components | length'
+cat bin/Debug/net10.0/sbom.json | jq '.components | length'
 
 # List all dependencies
-cat bin/Debug/net8.0/sbom.json | jq '.components[].name'
+cat bin/Debug/net10.0/sbom.json | jq '.components[].name'
 ```
 
 ### 4. Test Build Pipeline
@@ -421,7 +421,7 @@ unzip -l bin/Debug/MyPackage.1.0.0.nupkg | grep sbom
 
 # Test publish
 dotnet publish
-ls bin/Debug/net8.0/publish/sbom.json
+ls bin/Debug/net10.0/publish/sbom.json
 ```
 
 ## Common Migration Issues
