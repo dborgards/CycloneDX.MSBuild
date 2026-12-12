@@ -1,3 +1,9 @@
+## [1.4.1](https://github.com/dborgards/CycloneDX.MSBuild/compare/v1.4.0...v1.4.1) (2026-12-12)
+
+### 📚 Documentation
+
+* clarify the supported .NET SDK versions in the README ([#140](https://github.com/dborgards/CycloneDX.MSBuild/issues/140)) ([55ddf99](https://github.com/dborgards/CycloneDX.MSBuild/commit/55ddf999f8d900cb38a98a847fbc1cc459ec78a3))
+
 ## [1.4.0](https://github.com/dborgards/CycloneDX.MSBuild/compare/v1.3.2...v1.4.0) (2026-11-02)
 
 ### ✨ Features
