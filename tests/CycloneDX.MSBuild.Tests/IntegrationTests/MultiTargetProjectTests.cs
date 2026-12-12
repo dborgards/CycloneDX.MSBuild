@@ -39,12 +39,10 @@ public class MultiTargetProjectTests : IDisposable
         File.Exists(sbomPath).Should().BeTrue($"SBOM should be generated at {sbomPath}");
 
         // Verify SBOM is NOT generated for each individual target framework
-        var net6Path = Path.Combine(_projectDirectory, "bin", "Debug", "net6.0", "sbom.json");
-        var net8Path = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var net10Path = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         var netstandardPath = Path.Combine(_projectDirectory, "bin", "Debug", "netstandard2.0", "sbom.json");
 
-        File.Exists(net6Path).Should().BeFalse("SBOM should not be generated for net6.0 target");
-        File.Exists(net8Path).Should().BeFalse("SBOM should not be generated for net8.0 target");
+        File.Exists(net10Path).Should().BeFalse("SBOM should not be generated for net10.0 target");
         File.Exists(netstandardPath).Should().BeFalse("SBOM should not be generated for netstandard2.0 target");
     }
 
@@ -120,7 +118,7 @@ public class MultiTargetProjectTests : IDisposable
         // Act - Multi-target projects require specifying a framework for publish
         var publishProperties = new Dictionary<string, string>
         {
-            ["TargetFramework"] = "net8.0"
+            ["TargetFramework"] = "net10.0"
         };
         var publishResult = _builder.Publish("Debug", publishProperties);
 
@@ -128,8 +126,8 @@ public class MultiTargetProjectTests : IDisposable
         publishResult.Success.Should().BeTrue($"Publish should succeed. Output: {publishResult.Output}");
 
         // For multi-target publish with specific framework, SBOM should be copied to that framework's publish directory
-        var net8PublishPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "publish", "sbom.json");
-        File.Exists(net8PublishPath).Should().BeTrue($"SBOM should be copied to net8.0 publish directory at {net8PublishPath}. Publish output: {publishResult.Output}");
+        var net10PublishPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "publish", "sbom.json");
+        File.Exists(net10PublishPath).Should().BeTrue($"SBOM should be copied to net10.0 publish directory at {net10PublishPath}. Publish output: {publishResult.Output}");
 
         // The SBOM should also still exist in the custom output location from build
         var customSbomPath = Path.Combine(_projectDirectory, "bin", "sbom", "sbom.json");

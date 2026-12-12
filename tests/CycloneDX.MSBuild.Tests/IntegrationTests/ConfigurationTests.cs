@@ -91,7 +91,7 @@ public class ConfigurationTests : IDisposable
         // Assert
         result.Success.Should().BeTrue($"build should succeed for format {format}. Output: {result.Output}\nError: {result.Error}");
 
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", expectedFileName);
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", expectedFileName);
         File.Exists(sbomPath).Should().BeTrue($"SBOM should be generated as {expectedFileName}");
     }
 
@@ -140,14 +140,14 @@ public class ConfigurationTests : IDisposable
         var debugResult = _builder.Build("Debug");
         debugResult.Success.Should().BeTrue("Debug build should succeed");
 
-        var debugSbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var debugSbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(debugSbomPath).Should().BeTrue("Debug SBOM should exist");
 
         // Build Release
         var releaseResult = _builder.Build("Release");
         releaseResult.Success.Should().BeTrue("Release build should succeed");
 
-        var releaseSbomPath = Path.Combine(_projectDirectory, "bin", "Release", "net8.0", "sbom.json");
+        var releaseSbomPath = Path.Combine(_projectDirectory, "bin", "Release", "net10.0", "sbom.json");
         File.Exists(releaseSbomPath).Should().BeTrue("Release SBOM should exist");
 
         // Both should exist
@@ -165,7 +165,7 @@ public class ConfigurationTests : IDisposable
         result.Success.Should().BeTrue($"pack should succeed. Output: {result.Output}");
 
         // Verify SBOM exists (it should be generated during pack)
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(sbomPath).Should().BeTrue("SBOM should be generated during pack");
 
         // Note: Full verification of SBOM in .nupkg would require extracting the package

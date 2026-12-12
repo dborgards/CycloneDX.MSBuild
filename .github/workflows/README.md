@@ -12,7 +12,7 @@ This directory contains GitHub Actions workflows for automated build, test, and 
 
 #### Build and Test
 - Runs on multiple platforms (Ubuntu, Windows, macOS)
-- Tests .NET compatibility with versions 6.0.x and 8.0.x
+- Builds and tests with the .NET 11 SDK (version pinned in `global.json`)
 - Builds the main solution and all test projects
 - Validates NuGet package creation
 - Uploads build artifacts for inspection

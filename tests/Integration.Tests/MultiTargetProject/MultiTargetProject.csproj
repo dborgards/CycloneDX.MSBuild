@@ -1,14 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Multi-targeting: .NET 6, .NET 8, and .NET Standard 2.0 -->
-    <TargetFrameworks>net6.0;net8.0;netstandard2.0</TargetFrameworks>
+    <!-- Multi-targeting: .NET 10 and .NET Standard 2.0 -->
+    <TargetFrameworks>net10.0;netstandard2.0</TargetFrameworks>
     <LangVersion>10.0</LangVersion>
     <OutputType>Library</OutputType>
   </PropertyGroup>
 
-  <!-- Enable ImplicitUsings and Nullable only for .NET 6+ (not for netstandard2.0) -->
-  <PropertyGroup Condition="'$(TargetFramework)' == 'net6.0' OR '$(TargetFramework)' == 'net8.0'">
+  <!-- Enable ImplicitUsings and Nullable only for .NET 10 (not for netstandard2.0) -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>

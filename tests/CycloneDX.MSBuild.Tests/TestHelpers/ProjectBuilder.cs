@@ -42,6 +42,10 @@ public class ProjectBuilder : IDisposable
         var arguments = new StringBuilder(command);
         arguments.Append($" \"{_projectPath}\"");
 
+        // Persistent build servers (MSBuild node reuse, VBCSCompiler) outlive the dotnet process and can keep its
+        // redirected stdout/stderr pipes open. WaitForExit() below then never sees EOF and the test hangs.
+        arguments.Append(" --disable-build-servers");
+
         if (!string.IsNullOrEmpty(configuration))
         {
             arguments.Append($" --configuration {configuration}");

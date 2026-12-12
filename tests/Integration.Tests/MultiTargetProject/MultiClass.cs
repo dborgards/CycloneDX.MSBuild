@@ -7,10 +7,8 @@ public class MultiTargetClass
 {
     public string GetTargetFramework()
     {
-#if NET8_0
-        return "net8.0";
-#elif NET6_0
-        return "net6.0";
+#if NET10_0
+        return "net10.0";
 #elif NETSTANDARD2_0
         return "netstandard2.0";
 #else

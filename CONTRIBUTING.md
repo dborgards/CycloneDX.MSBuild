@@ -127,7 +127,7 @@ dotnet build tests/Integration.Tests/MultiTargetProject/MultiTargetProject.cspro
 dotnet build tests/Integration.Tests/DisabledProject/DisabledProject.csproj
 
 # Verify SBOM generation
-ls tests/Integration.Tests/SimpleProject/bin/Debug/net8.0/bom.json
+ls tests/Integration.Tests/SimpleProject/bin/Debug/net10.0/bom.json
 ```
 
 ## Documentation

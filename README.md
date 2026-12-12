@@ -44,7 +44,7 @@ Or add it manually to your `.csproj`:
 dotnet build
 ```
 
-That's it! Your SBOM will be generated at `bin/Debug/net8.0/sbom.json` (or your output directory).
+That's it! Your SBOM will be generated at `bin/Debug/net10.0/sbom.json` (or your output directory).
 
 ## 📋 Features
 
@@ -345,7 +345,7 @@ The SBOM will be available in your publish directory:
 
 ```bash
 # View the SBOM in publish directory
-cat bin/Release/net8.0/publish/sbom.json
+cat bin/Release/net10.0/publish/sbom.json
 ```
 
 This makes it easy to include the SBOM when deploying your application, ensuring supply chain transparency in production environments.
@@ -389,7 +389,7 @@ The repository includes integration tests for various scenarios:
 ```
 tests/
 ├── SimpleProject/          # Basic single-target project
-├── MultiTargetProject/     # Multi-targeting (.NET 6, 8, Standard 2.0)
+├── MultiTargetProject/     # Multi-targeting (.NET 10, Standard 2.0)
 ├── DisabledProject/        # Project with SBOM generation disabled
 ├── ConditionalDependencyProject/  # Conditional PackageReference items
 ├── ProjectReferenceProject/       # Project reference to ReferencedLibrary
@@ -414,7 +414,7 @@ This project includes a comprehensive CI/CD pipeline with automated testing and 
 
 Runs on all pull requests and feature branches:
 - ✅ **Multi-platform testing** (Ubuntu, Windows, macOS)
-- ✅ **Multi-version .NET testing** (.NET 6.0 and 8.0)
+- ✅ **.NET 11 SDK** (pinned in `global.json`; test projects target .NET 10 and .NET Standard 2.0)
 - ✅ **Code quality checks** (formatting, package validation)
 - ✅ **Dependency security scanning** (vulnerable and deprecated packages)
 - ✅ **Build artifact generation**
@@ -528,7 +528,7 @@ dotnet build tests/Integration.Tests/SimpleProject/SimpleProject.csproj
 
 3. **Check network connectivity**: Tool installation requires internet access to download from NuGet.org.
 
-4. **Verify .NET SDK version**: Ensure you have .NET SDK 6.0 or later installed:
+4. **Verify .NET SDK version**: Ensure you have .NET SDK 10.0 or later installed:
    ```bash
    dotnet --version
    ```
@@ -642,7 +642,7 @@ dotnet build tests/Integration.Tests/SimpleProject/SimpleProject.csproj
 **Problem**: SBOM generation works locally but fails in CI/CD.
 
 **Solutions**:
-1. **Ensure .NET SDK is available**: CI environment must have .NET SDK 6.0+ installed.
+1. **Ensure .NET SDK is available**: CI environment must have .NET SDK 10.0+ installed.
 
 2. **Check for file permissions**: CI systems may have restricted file access. Use:
    ```bash
@@ -731,7 +731,7 @@ dotnet new console -n TestSbom
 cd TestSbom
 dotnet add package CycloneDX.MSBuild
 dotnet build
-ls bin/Debug/net8.0/sbom.json
+ls bin/Debug/net10.0/sbom.json
 ```
 
 ### FAQ
@@ -740,7 +740,7 @@ ls bin/Debug/net8.0/sbom.json
 A: Yes, the first build requires internet to download the CycloneDX tool from NuGet.org. Subsequent builds use the cached tool. GitHub license resolution (if enabled) also requires internet access.
 
 **Q: Can I use this with .NET Framework projects?**
-A: The package targets netstandard2.0, so it works with .NET Framework 4.6.1+ and all versions of .NET Core/.NET 5+. However, you need .NET SDK 6.0+ installed to run the CycloneDX tool.
+A: The package targets netstandard2.0, so it works with .NET Framework 4.6.1+ and all versions of .NET Core/.NET 5+. However, you need .NET SDK 10.0+ installed to run the CycloneDX tool.
 
 **Q: Does this work with mono or alternative .NET implementations?**
 A: The package should work with any MSBuild-compatible build system that supports .NET tools.
