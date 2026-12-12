@@ -35,7 +35,7 @@ public class DisabledProjectTests : IDisposable
         result.Success.Should().BeTrue($"build should succeed. Output: {result.Output}\nError: {result.Error}");
 
         // SBOM should NOT be generated
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(sbomPath).Should().BeFalse($"SBOM should not be generated at {sbomPath} when disabled");
     }
 
@@ -63,7 +63,7 @@ public class DisabledProjectTests : IDisposable
         result.Success.Should().BeTrue("publish should succeed");
 
         // SBOM should NOT be in publish directory
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "publish", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "publish", "sbom.json");
         File.Exists(sbomPath).Should().BeFalse("SBOM should not be copied to publish directory when generation is disabled");
     }
 
@@ -79,7 +79,7 @@ public class DisabledProjectTests : IDisposable
         // Assert
         result.Success.Should().BeTrue("build should succeed even with SBOM disabled");
 
-        var binDebugPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0");
+        var binDebugPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0");
         if (Directory.Exists(binDebugPath))
         {
             var sbomFiles = Directory.GetFiles(binDebugPath, "*.json")

@@ -38,7 +38,7 @@ public class ConditionalDependencyTests : IDisposable
         // Assert
         result.Success.Should().BeTrue($"build should succeed. Output: {result.Output}\nError: {result.Error}");
 
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(sbomPath).Should().BeTrue($"SBOM should be generated at {sbomPath}");
 
         using var sbom = SbomHelper.ReadJsonSbom(sbomPath);

@@ -85,7 +85,7 @@ public class ProjectReferenceTests : IDisposable
 
     private string GetSbomPath()
     {
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(sbomPath).Should().BeTrue($"SBOM should be generated at {sbomPath}");
         return sbomPath;
     }

@@ -35,7 +35,7 @@ public class SimpleProjectTests : IDisposable
         // Assert
         result.Success.Should().BeTrue($"build should succeed. Output: {result.Output}\nError: {result.Error}");
 
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(sbomPath).Should().BeTrue($"SBOM should be generated at {sbomPath}");
     }
 
@@ -46,7 +46,7 @@ public class SimpleProjectTests : IDisposable
         var buildResult = _builder.Build("Debug");
         buildResult.Success.Should().BeTrue($"Build should succeed. Output: {buildResult.Output}");
 
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(sbomPath).Should().BeTrue($"SBOM file should exist at {sbomPath}");
 
         // Act
@@ -69,7 +69,7 @@ public class SimpleProjectTests : IDisposable
     {
         // Arrange
         _builder.Build("Debug");
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
 
         // Act
         using var sbom = SbomHelper.ReadJsonSbom(sbomPath);
@@ -84,7 +84,7 @@ public class SimpleProjectTests : IDisposable
     {
         // Arrange
         _builder.Build("Debug");
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
 
         // Act
         using var sbom = SbomHelper.ReadJsonSbom(sbomPath);
@@ -110,7 +110,7 @@ public class SimpleProjectTests : IDisposable
         // Assert
         result.Success.Should().BeTrue("build should succeed");
 
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.xml");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.xml");
         File.Exists(sbomPath).Should().BeTrue($"XML SBOM should be generated at {sbomPath}");
 
         // Verify it's valid XML
@@ -133,7 +133,7 @@ public class SimpleProjectTests : IDisposable
         // Assert
         result.Success.Should().BeTrue("build should succeed");
 
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "custom-sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "custom-sbom.json");
         File.Exists(sbomPath).Should().BeTrue($"SBOM should be generated with custom name at {sbomPath}");
     }
 
@@ -142,7 +142,7 @@ public class SimpleProjectTests : IDisposable
     {
         // Arrange
         _builder.Build("Debug");
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         var firstBuildTime = File.GetLastWriteTimeUtc(sbomPath);
 
         // Wait a moment to ensure timestamp difference
@@ -163,7 +163,7 @@ public class SimpleProjectTests : IDisposable
         var buildResult = _builder.Build("Debug");
         buildResult.Success.Should().BeTrue($"Build should succeed. Output: {buildResult.Output}");
 
-        var buildSbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var buildSbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
         File.Exists(buildSbomPath).Should().BeTrue($"SBOM should exist after build at {buildSbomPath}");
 
         // Act
@@ -172,7 +172,7 @@ public class SimpleProjectTests : IDisposable
         // Assert
         publishResult.Success.Should().BeTrue($"Publish should succeed. Output: {publishResult.Output}");
 
-        var publishSbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "publish", "sbom.json");
+        var publishSbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "publish", "sbom.json");
         File.Exists(publishSbomPath).Should().BeTrue($"SBOM should be copied to publish directory at {publishSbomPath}. Publish output: {publishResult.Output}");
     }
 
@@ -192,7 +192,7 @@ public class SimpleProjectTests : IDisposable
         var result = _builder.Build("Debug", properties);
         result.Success.Should().BeTrue($"build should succeed. Output: {result.Output}\nError: {result.Error}");
 
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
 
         // Assert
         using var sbom = SbomHelper.ReadJsonSbom(sbomPath);
@@ -216,7 +216,7 @@ public class SimpleProjectTests : IDisposable
     {
         // Arrange
         _builder.Build("Debug");
-        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net8.0", "sbom.json");
+        var sbomPath = Path.Combine(_projectDirectory, "bin", "Debug", "net10.0", "sbom.json");
 
         // Act
         using var sbom = SbomHelper.ReadJsonSbom(sbomPath);
