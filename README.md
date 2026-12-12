@@ -22,6 +22,12 @@ MSBuild targets for automatic **CycloneDX SBOM** (Software Bill of Materials) ge
 
 ## 🚀 Quick Start
 
+### Requirements
+
+- **.NET SDK 10.0 or later** to build your project. This is the SDK version the CycloneDX tool runs on.
+- The package itself targets `netstandard2.0`, so it can be added to projects targeting .NET Framework 4.6.1+ or any .NET Core/.NET version.
+- .NET 6 and .NET 8 have reached end of life and are no longer tested with this package.
+
 ### Installation
 
 Add the package to your project:
