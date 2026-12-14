@@ -21,7 +21,7 @@
     "@semantic-release/release-notes-generator": "^14.1.1",
     "conventional-changelog-conventionalcommits": "^9.3.1",
     "npm": "file:scripts/npm-cli-stub",
-    "semantic-release": "^25.0.9"
+    "semantic-release": "^26.0.2"
   },
   "overrides": {
     "fast-uri": "4.2.4",
